@@ -12,45 +12,73 @@ function addBookToLibrary(list, title, author, pages, status) {
   book.id = crypto.randomUUID();
   list.push(book);
 }
-
-addBookToLibrary(myLibrary, "diktia", "kitsios", 123, "flase");
-console.log(myLibrary);
+addBookToLibrary(
+  myLibrary,
+  "Beyond Good and Evil",
+  "Friedrich Nietzsche",
+  200,
+  "Has Been Read"
+);
+addBookToLibrary(myLibrary, "1", "George Orwell", 328, "In-Progress");
+addBookToLibrary(myLibrary, "2", "George Orwell", 328, "In-Progress");
+addBookToLibrary(myLibrary, "3", "George Orwell", 328, "In-Progress");
+addBookToLibrary(myLibrary, "4", "George Orwell", 328, "In-Progress");
 
 const bookShelf = document.getElementById("bookShelf");
 
-const renderBook = (bookShelf) => {
-  const parent = document.createElement("div");
-  parent.classList.add("book");
-  bookShelf.appendChild(parent);
+const renderBook = (bookShelf, myLibrary) => {
+  for (let i = 0; i < myLibrary.length; i++) {
+    const parent = document.createElement("div");
+    parent.classList.add("book");
+    parent.setAttribute("data-unique-id", `${myLibrary[i].id}`);
+    bookShelf.appendChild(parent);
 
-  const titleDiv = document.createElement("div");
-  titleDiv.textContent = "Title: the hobbit";
-  parent.appendChild(titleDiv);
+    const titleDiv = document.createElement("div");
+    titleDiv.textContent = `Title: ${myLibrary[i].title}`;
+    parent.appendChild(titleDiv);
 
-  const imagesHolder = document.createElement("img");
-  imagesHolder.src = "/img/book.svg";
-  parent.appendChild(imagesHolder);
+    const imagesHolder = document.createElement("img");
+    imagesHolder.src = "/img/book.svg";
+    parent.appendChild(imagesHolder);
 
-  const authorDiv = document.createElement("div");
-  authorDiv.textContent = "author: tolkinasdfasdfasdfsdfa";
-  parent.appendChild(authorDiv);
+    const authorDiv = document.createElement("div");
+    authorDiv.textContent = `Author: ${myLibrary[i].author}`;
+    parent.appendChild(authorDiv);
 
-  const pagesDiv = document.createElement("div");
-  pagesDiv.textContent = "pages: 365";
-  parent.appendChild(pagesDiv);
+    const pagesDiv = document.createElement("div");
+    pagesDiv.textContent = `Pages: ${myLibrary[i].pages}`;
+    parent.appendChild(pagesDiv);
 
-  const statusDiv = document.createElement("div");
-  statusDiv.textContent = "Has Been Read";
-  parent.appendChild(statusDiv);
+    const statusDiv = document.createElement("div");
+    statusDiv.textContent = `Status: ${myLibrary[i].status}`;
+    parent.appendChild(statusDiv);
 
-  const btnPlaceholder = document.createElement("div");
-  parent.appendChild(btnPlaceholder);
+    const btnPlaceholder = document.createElement("div");
+    parent.appendChild(btnPlaceholder);
 
-  const btnForEdit = document.createElement("button");
-  btnForEdit.textContent = "edit";
-  btnPlaceholder.appendChild(btnForEdit);
+    const btnForEdit = document.createElement("button");
+    btnForEdit.classList.add("editBtn");
+    btnForEdit.textContent = "edit";
+    btnPlaceholder.appendChild(btnForEdit);
 
-  const btnForDel = document.createElement("button");
-  btnForDel.textContent = "delete"; 
-  btnPlaceholder.appendChild(btnForDel);
+    const btnForDel = document.createElement("button");
+    btnForDel.classList.add("delBtn");
+    btnForDel.textContent = "delete";
+
+    btnForDel.addEventListener("click", () => {
+      parent.remove();
+      for (let i = 0; i < myLibrary.length; i++) {
+        if (parent.getAttribute("data-unique-id") === myLibrary[i].id) {
+          myLibrary.splice(i, 1);
+        }
+      }
+    });
+    btnPlaceholder.appendChild(btnForDel);
+  }
 };
+
+const btnForDel = document.querySelector(".delBtn");
+//need to add html book to the list 
+
+
+renderBook(bookShelf, myLibrary);
