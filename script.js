@@ -12,6 +12,15 @@ function addBookToLibrary(list, title, author, pages, status) {
   book.id = crypto.randomUUID();
   list.push(book);
 }
+
+addBookToLibrary(
+  myLibrary,
+  "The Idiot",
+  "Fyodor Dostoyevsky",
+  659,
+  "In-Progress"
+);
+
 addBookToLibrary(
   myLibrary,
   "Beyond Good and Evil",
@@ -19,10 +28,7 @@ addBookToLibrary(
   200,
   "Has Been Read"
 );
-addBookToLibrary(myLibrary, "1", "George Orwell", 328, "In-Progress");
-addBookToLibrary(myLibrary, "2", "George Orwell", 328, "In-Progress");
-addBookToLibrary(myLibrary, "3", "George Orwell", 328, "In-Progress");
-addBookToLibrary(myLibrary, "4", "George Orwell", 328, "In-Progress");
+addBookToLibrary(myLibrary, "1984", "George Orwell", 328, "In-Progress");
 
 const bookShelf = document.getElementById("bookShelf");
 
@@ -31,7 +37,7 @@ const renderBook = (bookShelf, myLibrary) => {
     const parent = document.createElement("div");
     parent.classList.add("book");
     parent.setAttribute("data-unique-id", `${myLibrary[i].id}`);
-    bookShelf.appendChild(parent);
+    bookShelf.insertBefore(parent,bookShelf.lastChild);
 
     const titleDiv = document.createElement("div");
     titleDiv.textContent = `Title: ${myLibrary[i].title}`;
@@ -78,7 +84,23 @@ const renderBook = (bookShelf, myLibrary) => {
 };
 
 const btnForDel = document.querySelector(".delBtn");
-//need to add html book to the list 
+//need to add html book to the list
 
+// renderBook(bookShelf, myLibrary);
 
-renderBook(bookShelf, myLibrary);
+const renderPlus = (bookShelf) => {
+  const plusIconDiv = document.createElement("div");
+  plusIconDiv.classList.add("book");
+  bookShelf.appendChild(plusIconDiv);
+
+  const imageDiv = document.createElement("div");
+  imageDiv.classList.add("addBook");
+  plusIconDiv.appendChild(imageDiv);
+
+  const imagePlus = document.createElement("img");
+  imagePlus.src = "/img/add.svg";
+  imageDiv.appendChild(imagePlus);
+};
+
+const plusCard = document.querySelector(".plusCard")
+bookShelf.appendChild(plusCard)
